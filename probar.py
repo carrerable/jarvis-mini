@@ -225,6 +225,10 @@ def ejecutar(nombre, args):
     except SystemExit as e:
         return False, str(e.code) if e.code not in (None, 0) else "salida inesperada"
     except Exception as e:  # noqa: BLE001
+        import traceback
+
+        for linea in traceback.format_exc().splitlines():
+            print(f"  {linea}")
         return False, f"{type(e).__name__}: {e}"
 
 

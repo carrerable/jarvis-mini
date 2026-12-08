@@ -3,13 +3,14 @@ import queue
 import threading
 
 import numpy as np
-import sounddevice
 
 FRECUENCIA = 16000
 
 
 def grabar(segundos_max: int) -> np.ndarray:
     """Graba mono a 16 kHz (float32) hasta que pulses Enter o pasen segundos_max."""
+    import sounddevice  # solo al grabar: transcribir archivos no necesita PortAudio
+
     cola = queue.Queue()
 
     def callback(indata, frames, tiempo, estado):

@@ -2,7 +2,6 @@
 import os
 
 import numpy as np
-import sounddevice
 
 from config import ruta
 
@@ -20,6 +19,8 @@ class Voz:
         raise NotImplementedError
 
     def hablar(self, texto):
+        import sounddevice  # solo al reproducir: sin audio (p. ej. en CI) no hace falta PortAudio
+
         muestras, sr = self.sintetizar(texto)
         sounddevice.play(muestras, sr)
         sounddevice.wait()
