@@ -42,6 +42,20 @@ voz:
 
 Clona solo tu propia voz o la de alguien que te dio consentimiento por escrito. Si ElevenLabs falla, JARVIS usa la voz local mientras `si_falla_usar_local` sea `true`.
 
+### Usar una voz clonada con otro modelo de IA
+
+Además de ElevenLabs, puedes usar una voz que hayas clonado con otro modelo, por ejemplo F5-TTS o XTTS (corren en tu PC) u otro servicio con API.
+
+Para eso se agrega un «motor» nuevo en `voz.py`: una clase con el método `sintetizar(texto)`, que devuelve el audio (float32, mono) y su frecuencia. Después se registra en `crear_voz` y se elige en `config.yaml`, en `voz.motor`.
+
+Copia este bloque en Claude o ChatGPT y llena lo que va entre [CORCHETES]:
+
+```text
+Tengo un asistente de voz en Python llamado jarvis-mini. Te pego mis archivos voz.py y config.yaml. Quiero usar mi voz clonada con [NOMBRE DEL MODELO O SERVICIO]. Agrega un motor nuevo a voz.py: una clase con un método sintetizar(texto) que devuelva una tupla (audio float32 mono, frecuencia de muestreo). Regístrala en la función crear_voz y agrega en config.yaml la sección y los datos que necesite, para poder elegirla con voz.motor. Devuélveme voz.py y config.yaml completos ya modificados, cada uno en su bloque de código, y dime en una línea qué cambiaste. Aquí están mis archivos: [PEGA AQUÍ TODO EL CONTENIDO DE voz.py] y [PEGA AQUÍ TODO EL CONTENIDO DE config.yaml]
+```
+
+Usa solo tu propia voz o la de alguien que te dio consentimiento por escrito. Antes de pegar lo que te devuelva la IA, guarda una copia `.bak` y después corre `python probar.py todo`.
+
 ### Volver a la voz local
 
 Cambia `voz.motor` a `local` en `config.yaml`.
@@ -76,7 +90,7 @@ Cambia estas tres líneas de `config.yaml`:
 
 | Hablas | `idioma` | `voz.local.idioma` | `voz.local.voz` |
 |---|---|---|---|
-| español | `es` | `es` | `ef_dora` |
+| español | `es` | `es` | `em_alex` |
 | inglés | `en` | `en-us` | `af_heart` |
 | francés | `fr` | `fr-fr` | `ff_siwis` |
 

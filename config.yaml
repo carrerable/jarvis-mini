@@ -18,7 +18,7 @@ voz:
   local:
     modelo: modelos/kokoro-v1.0.int8.onnx
     voces: modelos/voices-v1.0.bin
-    voz: ef_dora      # español: ef_dora, em_alex, em_santa
+    voz: em_alex      # español: ef_dora, em_alex, em_santa
     idioma: es        # idioma de la voz (código de Kokoro)
     velocidad: 1.0
   elevenlabs:
