@@ -1,0 +1,8 @@
+faster-whisper==1.2.1
+ollama==0.6.5
+sounddevice==0.5.6
+numpy>=2.0.2
+PyYAML==6.0.4
+python-dotenv==1.2.4
+elevenlabs==2.82.0
+kokoro-onnx==0.6.1

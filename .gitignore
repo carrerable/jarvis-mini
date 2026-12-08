@@ -1,0 +1,9 @@
+.env
+.venv/
+modelos/
+muestras/
+__pycache__/
+*.wav
+*.bak
+.hf-cache/
+salidas/

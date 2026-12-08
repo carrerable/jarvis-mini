@@ -1,0 +1,27 @@
+# config.yaml — AQUÍ cambias casi todo. Guarda el archivo y vuelve a ejecutar: python main.py
+idioma: es            # idioma en que HABLAS (lo usa el oído): es, en, fr, pt, it ...
+
+oido:
+  modelo: small       # tiny, base, small, medium (más grande = más preciso y más lento)
+  dispositivo: cpu    # cpu, o cuda si tienes tarjeta NVIDIA
+  tipo_calculo: int8  # int8 para cpu; float16 para cuda
+  segundos_max: 30    # corta la grabación si olvidas pulsar Enter
+
+cerebro:
+  modelo: qwen3:4b-instruct-2507-q4_K_M   # cualquier modelo que hayas bajado con "ollama pull"
+  servidor: http://localhost:11434
+  memoria_turnos: 6                        # cuántos intercambios recuerda
+  personalidad: prompt.txt                 # archivo con la personalidad
+
+voz:
+  motor: local        # local (gratis, en tu PC) o elevenlabs (tu voz clonada, de pago)
+  local:
+    modelo: modelos/kokoro-v1.0.int8.onnx
+    voces: modelos/voices-v1.0.bin
+    voz: ef_dora      # español: ef_dora, em_alex, em_santa
+    idioma: es        # idioma de la voz (código de Kokoro)
+    velocidad: 1.0
+  elevenlabs:
+    voice_id: ""      # pega aquí el ID de TU voz (ver INSTRUCCIONES.md)
+    modelo: eleven_flash_v2_5
+    si_falla_usar_local: true
