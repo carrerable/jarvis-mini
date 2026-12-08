@@ -115,3 +115,7 @@ Licencia MIT (ver `LICENSE`). Usa estos proyectos, cada uno con su licencia:
 - kokoro-onnx (MIT)
 - Modelo Kokoro-82M (Apache 2.0)
 - SDK de ElevenLabs (MIT)
+
+Guía paso a paso: https://carrerable.com/blog/jarvis-por-voz/
+
+Cómo está hecho mi JARVIS de verdad: https://carrerable.com/blog/jarvis-por-dentro/
