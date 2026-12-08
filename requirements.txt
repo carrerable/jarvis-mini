@@ -1,4 +1,6 @@
 faster-whisper==1.2.1
+# PyAV 19 rompe faster-whisper 1.2.1 (metadata_errors); quitar cuando salga faster-whisper > 1.2.1
+av==18.1.1
 ollama==0.6.5
 sounddevice==0.5.6
 numpy>=2.0.2
